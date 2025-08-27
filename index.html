@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>Beloved & Free - Healing After Abusive Marriage | Depths to Heights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --safe-blue: #4A90E2;
+            --healing-lavender: #9B86BD;
+            --hope-green: #7BC89E;
+            --gentle-gold: #F4C956;
+            --peaceful-white: #FEFFFE;
+            --soft-gray: #F5F7FA;
+            --text-dark: #2C3E50;
+            --text-medium: #5A6C7D;
+            --text-light: #8FA3B0;
+            --warning-red: #E74C3C;
+            --comfort-teal: #4ECDC4;
+            --dawn-pink: #FFE5EC;
+            --shadow-soft: 0 2px 20px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 30px rgba(0,0,0,0.12);
+        }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--dawn-pink) 0%, var(--soft-gray) 50%, #E8F4FF 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        /* Screens */
+        .screen {
+            display: none;
+            min-height: calc(100vh - 80px);
+            animation: gentleFade 0.5s ease-in;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes gentleFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--safe-blue);
+            letter-spacing: 1px;
+        }
+        
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            margin-top: 2px;
+        }
+        
+        .back-btn {
+            background: var(--soft-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-medium);
+            font-size: 1.2rem;
+        }
+        
+        .back-btn:hover {
+            background: var(--safe-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .audio-toggle {
+            background: var(--soft-gray);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .audio-toggle:hover {
+            background: var(--healing-lavender);
+            color: white;
+        }
+        
+        .audio-toggle.playing {
+            background: var(--healing-lavender);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(155, 134, 189, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(155, 134, 189, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(155, 134, 189, 0); }
+        }
+        
+        /* Content Container */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Welcome Hero */
+        .welcome-hero {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 30px;
+        }
+        
+        .welcome-hero h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--safe-blue);
+            margin-bottom: 20px;
+        }
+        
+        .welcome-hero .verse {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-medium);
+            padding: 20px;
+            background: var(--soft-gray);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .welcome-hero .reference {
+            font-size: 0.9rem;
+            color: var(--healing-lavender);
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .card h3 {
+            color: var(--safe-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 400;
+        }
+        
+        .card p {
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+        
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--safe-blue);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            font-size: 1.1rem;
+            color: var(--safe-blue);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .feature-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* Safety Banner */
+        .safety-banner {
+            background: linear-gradient(135deg, var(--warning-red), #E67E73);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .safety-banner h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .safety-banner p {
+            line-height: 1.6;
+        }
+        
+        /* Devotional Styles */
+        .devotional {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 25px;
+        }
+        
+        .devotional h2 {
+            color: var(--safe-blue);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 300;
+        }
+        
+        .devotional .scripture {
+            background: var(--soft-gray);
+            padding: 20px;
+            border-left: 4px solid var(--healing-lavender);
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+        
+        .devotional .reflection {
+            line-height: 1.8;
+            color: var(--text-medium);
+            margin: 20px 0;
+        }
+        
+        .devotional .prayer {
+            background: linear-gradient(135deg, rgba(155, 134, 189, 0.1), rgba(74, 144, 226, 0.1));
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-dark);
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--safe-blue), var(--healing-lavender));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--safe-blue);
+            border: 2px solid var(--safe-blue);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--safe-blue);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--hope-green), var(--comfort-teal));
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--gentle-gold);
+            color: var(--text-dark);
+        }
+        
+        .btn-danger {
+            background: var(--warning-red);
+            color: white;
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        /* Journal Styles */
+        .journal-prompt {
+            background: var(--soft-gray);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .journal-prompt h4 {
+            color: var(--safe-blue);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .journal-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid var(--soft-gray);
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        .journal-textarea:focus {
+            outline: none;
+            border-color: var(--safe-blue);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+        
+        /* Progress Tracker */
+        .progress-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .progress-icon {
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+        
+        .progress-content h4 {
+            color: var(--safe-blue);
+            margin-bottom: 5px;
+        }
+        
+        .progress-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Healing Milestones */
+        .milestone {
+            background: linear-gradient(135deg, rgba(123, 200, 158, 0.1), rgba(78, 205, 196, 0.1));
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--hope-green);
+        }
+        
+        .milestone h4 {
+            color: var(--hope-green);
+            margin-bottom: 10px;
+        }
+        
+        .milestone p {
+            color: var(--text-medium);
+        }
+        
+        /* Truth Cards */
+        .truth-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid var(--healing-lavender);
+            position: relative;
+        }
+        
+        .truth-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 3rem;
+            color: var(--healing-lavender);
+            opacity: 0.3;
+        }
+        
+        .truth-card h3 {
+            color: var(--healing-lavender);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .truth-card p {
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+        
+        /* Safety Plan */
+        .safety-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--warning-red);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .safety-item h4 {
+            color: var(--warning-red);
+            margin-bottom: 10px;
+        }
+        
+        .safety-item ul {
+            margin-left: 20px;
+            color: var(--text-medium);
+            line-height: 1.8;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--safe-blue);
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: var(--warning-red);
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-medium);
+            background: none;
+            border: none;
+        }
+        
+        .nav-item:hover {
+            color: var(--safe-blue);
+        }
+        
+        .nav-item.active {
+            color: var(--safe-blue);
+        }
+        
+        .nav-icon {
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .nav-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Healing Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--healing-lavender);
+            opacity: 0.3;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--healing-lavender);
+            border: 3px solid white;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .timeline-item.completed::before {
+            background: var(--hope-green);
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .timeline-content h4 {
+            color: var(--safe-blue);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .header-title h1 {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Message Toast */
+        .message-toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-medium);
+            z-index: 3000;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translate(-50%, -100%); }
+            to { transform: translate(-50%, 0); }
+        }
+        
+        .message-toast.success {
+            border-left: 4px solid var(--hope-green);
+        }
+        
+        .message-toast.info {
+            border-left: 4px solid var(--safe-blue);
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--safe-blue);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="data:audio/mpeg;base64,SUQzAwAAAAAAA..." type="audio/mpeg">
+    </audio>
+    
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="header">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>Beloved & Free</h1>
+                    <div class="header-subtitle">Healing After Abusive Marriage</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()" id="audioToggle">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="welcome-hero">
+                <h2>You Are Beloved. You Are Free.</h2>
+                <div class="verse">
+                    "The Lord is close to the brokenhearted and saves those who are crushed in spirit."
+                    <div class="reference">Psalm 34:18</div>
+                </div>
+                <p style="margin-top: 20px; color: var(--text-medium); line-height: 1.8;">
+                    If you're here, you've survived something that should never have happened. 
+                    Whether you're a pastor, missionary, or faithful believer, abuse doesn't disqualify you from God's love or His calling. 
+                    This is a safe space for healing.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>You Are Not Alone</h3>
+                <p>
+                    One in four women and one in seven men experience severe physical violence from an intimate partner. 
+                    In the church, these numbers are similar. You are not the only one carrying this burden. 
+                    Your pain is real, your trauma is valid, and your need for safety was God-given.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>God's Heart for You</h3>
+                <p>
+                    God is not disappointed in you for leaving. He is not ashamed of you for divorcing an abuser. 
+                    The same God who hates divorce (Malachi 2:16) also hates violence and oppression even more. 
+                    He is your defender, your refuge, and your healer. You are still His beloved child.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>What You'll Find Here</h3>
+                <p>• Biblical truth about abuse, divorce, and God's protective heart<br>
+                   • Daily healing devotionals written for abuse survivors<br>
+                   • Practical guides for rebuilding your life<br>
+                   • Tools for processing trauma with God's help<br>
+                   • Support for re-entering ministry after abuse<br>
+                   • Safe prayers when words are hard to find<br>
+                   • Complete privacy - everything stays on your device</p>
+            </div>
+            
+            <div class="safety-banner">
+                <h3>⚠️ Safety First</h3>
+                <p>If you are still in danger, please reach out for help. God wants you safe. 
+                Contact your local domestic violence hotline or trusted friend immediately.</p>
+            </div>
+            
+            <button class="btn btn-primary btn-full" onclick="showScreen('homeScreen')">Begin Your Healing Journey</button>
+        </div>
+    </div>
+    
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('welcomeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Your Healing Journey</h1>
+                    <div class="header-subtitle">Day <span id="healingDay">1</span> of Freedom</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="daysOfHealing">0</div>
+                    <div class="stat-label">Days of Healing</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="devotionalsRead">0</div>
+                    <div class="stat-label">Devotionals Read</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="truthsEmbraced">0</div>
+                    <div class="stat-label">Truths Embraced</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="prayersOffered">0</div>
+                    <div class="stat-label">Prayers Offered</div>
+                </div>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showScreen('dailyHealing')">
+                    <div class="feature-icon">🕊️</div>
+                    <div class="feature-title">Daily Healing Devotional</div>
+                    <div class="feature-desc">Scripture and reflection for survivors</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('biblicalTruth')">
+                    <div class="feature-icon">📖</div>
+                    <div class="feature-title">Biblical Truth on Abuse</div>
+                    <div class="feature-desc">What God really says about your situation</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('shameBreaker')">
+                    <div class="feature-icon">⛓️‍💥</div>
+                    <div class="feature-title">Breaking Shame & Guilt</div>
+                    <div class="feature-desc">Freedom from false condemnation</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('practicalGuides')">
+                    <div class="feature-icon">🛠️</div>
+                    <div class="feature-title">Rebuilding Your Life</div>
+                    <div class="feature-desc">Practical steps forward</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('traumaHealing')">
+                    <div class="feature-icon">💚</div>
+                    <div class="feature-title">Trauma & Healing</div>
+                    <div class="feature-desc">Processing pain with God</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('ministryRestoration')">
+                    <div class="feature-icon">⛪</div>
+                    <div class="feature-title">Returning to Ministry</div>
+                    <div class="feature-desc">You're not disqualified</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('safetyPlan')">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Safety Planning</div>
+                    <div class="feature-desc">Protecting yourself and children</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('healingJournal')">
+                    <div class="feature-icon">📝</div>
+                    <div class="feature-title">Healing Journal</div>
+                    <div class="feature-desc">Process your journey privately</div>
+                </div>
+                
+                <div class="feature-card" onclick="showScreen('prayerLibrary')">
+                    <div class="feature-icon">🙏</div>
+                    <div class="feature-title">Prayers for Healing</div>
+                    <div class="feature-desc">When words are hard to find</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Daily Healing Devotional Screen -->
+    <div id="dailyHealing" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Daily Healing Devotional</h1>
+                    <div class="header-subtitle" id="devotionalDate">Today's Healing Word</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="devotional" id="devotional1">
+                <h2>God Sees Your Pain</h2>
+                <div class="scripture">
+                    "You have collected all my tears in your bottle. Are they not in your book?"
+                    <br>- Psalm 56:8
+                </div>
+                <div class="reflection">
+                    <p>Every tear you've cried in secret, every silent scream, every moment of terror - God saw it all. He didn't miss a single moment of your suffering. This doesn't mean He caused it or wanted it to happen. Evil exists because humans have free will, and some choose to use that freedom to harm others.</p>
+                    
+                    <p>But here's what's beautiful: God doesn't just see your tears; He collects them. They're precious to Him. Not one drop of your pain is wasted or forgotten. He's been keeping track, not as a distant observer, but as a loving Father who weeps with you.</p>
+                    
+                    <p>The abuse you suffered was not God's will for your marriage. His design was for love, honor, and cherishing - not control, fear, and harm. When your spouse chose abuse, they violated God's design and His heart broke with yours.</p>
+                    
+                    <p>Today, know that you're not crying alone anymore. The God who bottles your tears is the same God who promises to turn your mourning into dancing. It may not be today or tomorrow, but healing is coming.</p>
+                </div>
+                <div class="prayer">
+                    Lord, thank You for seeing every moment of my pain. Thank You for not turning away when things got ugly. Thank You for collecting my tears when I thought no one cared. Help me trust that You're not finished with my story yet. Give me hope that these tears will water seeds of new life. Amen.
+                </div>
+                <button class="btn btn-success btn-full" onclick="markDevotionalComplete(1)">Mark as Complete</button>
+            </div>
+            
+            <div class="devotional" id="devotional2" style="display: none;">
+                <h2>You Are Not Damaged Goods</h2>
+                <div class="scripture">
+                    "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!"
+                    <br>- 2 Corinthians 5:17
+                </div>
+                <div class="reflection">
+                    <p>The enemy wants you to believe you're damaged goods - that divorce has marked you as a failure, that abuse has ruined you for future love, that you're now "less than" in God's kingdom. These are lies from the pit of hell.</p>
+                    
+                    <p>You are not damaged goods. You are a survivor. You are brave. It takes incredible courage to leave an abusive situation. Many people don't understand that leaving is often the most dangerous time. You risked everything for freedom, and that makes you a warrior, not a failure.</p>
+                    
+                    <p>Your divorce papers don't change your identity in Christ. You're still chosen, holy, beloved, redeemed, forgiven, and called. The abuse didn't diminish your worth any more than Christ's beatings diminished His. You bear scars, yes, but scars are evidence of battles survived, not value lost.</p>
+                    
+                    <p>In God's economy, nothing is wasted. He specializes in beauty from ashes. Your pain is becoming your platform. Your test is becoming your testimony. You're not damaged goods - you're refined gold.</p>
+                </div>
+                <div class="prayer">
+                    Father, combat the lies that tell me I'm ruined. Remind me that my worth comes from being Your child, not from my marital status or what I've endured. Help me see myself through Your eyes - not as damaged, but as precious, not as failed, but as freed. Restore my sense of worth and dignity. Amen.
+                </div>
+                <button class="btn btn-success btn-full" onclick="markDevotionalComplete(2)">Mark as Complete</button>
+            </div>
+            
+            <div class="devotional" id="devotional3" style="display: none;">
+                <h2>God Hates Abuse More Than Divorce</h2>
+                <div class="scripture">
+                    "For I hate divorce, says the Lord, the God of Israel, and him who covers his garment with violence, says the Lord of hosts."
+                    <br>- Malachi 2:16 (ESV)
+                </div>
+                <div class="reflection">
+                    <p>This verse has been weaponized against abuse victims for too long. Yes, God hates divorce - but look closer. In the same breath, He condemns those who "cover their garment with violence." The Hebrew word here implies cruelty and injustice. God hates abuse just as much, if not more.</p>
+                    
+                    <p>Why does God hate divorce? Because it breaks covenant and causes pain. But what is abuse if not the ultimate covenant breaking? When someone promises to love and cherish, then instead harms and terrorizes, they've already broken the marriage covenant. The divorce papers just make official what the abuser already destroyed.</p>
+                    
+                    <p>Jesus allowed divorce for sexual immorality (Matthew 19:9), and Paul added abandonment (1 Corinthians 7:15). Many biblical scholars recognize that abuse is a form of abandonment - the abuser has abandoned their role as a loving spouse. You didn't break your marriage; abuse broke it.</p>
+                    
+                    <p>God's heart is always for the oppressed. Throughout Scripture, He stands with the vulnerable against their oppressors. He didn't want you to stay and be destroyed. Your safety and life are precious to Him.</p>
+                </div>
+                <div class="prayer">
+                    Lord, thank You for being a God who defends the oppressed. Thank You for not expecting me to stay in danger. Free me from false guilt about divorce. Help me understand that You wanted my safety more than an intact marriage certificate. Let Your truth set me free from condemnation. Amen.
+                </div>
+                <button class="btn btn-success btn-full" onclick="markDevotionalComplete(3)">Mark as Complete</button>
+            </div>
+            
+            <div class="devotional" id="devotional4" style="display: none;">
+                <h2>Your Gentleness Was Not Weakness</h2>
+                <div class="scripture">
+                    "Blessed are the gentle, for they will inherit the earth."
+                    <br>- Matthew 5:5
+                </div>
+                <div class="reflection">
+                    <p>You might be wondering how you "let" it happen. Why didn't you fight back more? Why did you stay so long? Why did you keep forgiving, hoping, trying? Let me tell you something: your gentleness was not weakness. Your hope was not stupidity. Your forgiveness was not enabling.</p>
+                    
+                    <p>You stayed because you took your vows seriously. You forgave because that's what Christians do. You hoped because love "always hopes" (1 Corinthians 13:7). You were being exactly who God called you to be - gentle, loving, faithful. The problem wasn't your gentleness; it was that someone exploited it.</p>
+                    
+                    <p>Gentleness in the face of harshness is actually incredible strength. It takes more strength to stay gentle than to become hard. You maintained your character even when someone was trying to destroy it. That's not weakness - that's supernatural strength.</p>
+                    
+                    <p>Now, you're learning that gentleness doesn't mean being a doormat. Boundaries are not ungodly. Jesus was gentle, but He also turned over tables and called out oppressors. You can be both gentle and strong, both forgiving and safe.</p>
+                </div>
+                <div class="prayer">
+                    Jesus, thank You for my gentle heart. Help me see it as strength, not weakness. Show me how to be gentle AND protected, forgiving AND boundaried, loving AND wise. Don't let abuse make me hard. Keep my heart soft but my boundaries firm. Amen.
+                </div>
+                <button class="btn btn-success btn-full" onclick="markDevotionalComplete(4)">Mark as Complete</button>
+            </div>
+            
+            <div class="devotional" id="devotional5" style="display: none;">
+                <h2>You Can Trust Again (But Slowly)</h2>
+                <div class="scripture">
+                    "He heals the brokenhearted and binds up their wounds."
+                    <br>- Psalm 147:3
+                </div>
+                <div class="reflection">
+                    <p>Trust feels impossible right now. The person who was supposed to protect you became your greatest threat. The one who vowed to love you became your source of fear. How can you ever trust again? The short answer: slowly, carefully, and with wisdom.</p>
+                    
+                    <p>God doesn't expect you to trust quickly or completely right now. He understands that your trust muscle has been injured. Like any injury, it needs time, care, and gentle rehabilitation. It's okay to be cautious. It's wise to be careful. Rebuilding trust starts with learning to trust yourself again.</p>
+                    
+                    <p>You might doubt your judgment - "How did I not see it?" But you're not stupid for having trusted someone who promised to love you. That's what you're supposed to do in marriage. The failure was theirs, not yours. Your ability to trust shows your beautiful heart, not poor judgment.</p>
+                    
+                    <p>Start small. Trust God with five minutes of your day. Trust a friend with a small piece of your story. Trust yourself with one decision. Little by little, trust can grow again - different, wiser, but still beautiful.</p>
+                </div>
+                <div class="prayer">
+                    Healing God, my ability to trust is shattered. Help me rebuild slowly and wisely. Give me discernment to know who's safe. Help me trust You even when I can't trust people. Most of all, help me learn to trust myself again. Show me that not everyone will hurt me. Amen.
+                </div>
+                <button class="btn btn-success btn-full" onclick="markDevotionalComplete(5)">Mark as Complete</button>
+            </div>
+            
+            <div class="devotional" id="devotional6" style="display: none;">
+                <h2>Your Children Are Watching You Choose Freedom</h2>
+                <div class="scripture">
+                    "But those who hope in the Lord will renew their strength. They will soar on wings like eagles."
+                    <br>- Isaiah 40:31
+                </div>
+                <div class="reflection">
+                    <p>If you have children, you might carry guilt about the divorce's impact on them. You worry you've damaged them, failed them, or broken their family. But here's what you've actually done: you've shown them that abuse is not acceptable. You've taught them that they deserve safety. You've modeled courage.</p>
+                    
+                    <p>Your children were already being damaged by witnessing abuse. Even if they never saw direct violence, they felt the tension, fear, and walking on eggshells. By leaving, you've given them a chance at understanding healthy relationships. You've broken the cycle.</p>
+                    
+                    <p>They're watching you rebuild. They're seeing that life can exist without fear. They're learning that it's never too late to choose freedom. You're teaching them resilience not through words but through your brave actions. This is kingdom parenting - showing them that God desires abundance, not mere survival.</p>
+                    
+                    <p>Yes, they're grieving too. Yes, it's hard. But children would rather be FROM a broken home than IN one. You've given them permission to expect love without fear in their own future relationships.</p>
+                </div>
+                <div class="prayer">
+                    Lord, heal my children's hearts. Let them see Your faithfulness through our journey. Help me model healthy healing for them. Give me wisdom to answer their hard questions. Use this pain to make them wise, compassionate, and strong. Break any generational patterns of abuse. Amen.
+                </div>
+                <button class="btn btn-success btn-full" onclick="markDevotionalComplete(6)">Mark as Complete</button>
+            </div>
+            
+            <div class="devotional" id="devotional7" style="display: none;">
+                <h2>You Are Still Called</h2>
+                <div class="scripture">
+                    "For God's gifts and his call are irrevocable."
+                    <br>- Romans 11:29
+                </div>
+                <div class="reflection">
+                    <p>If you're a pastor, missionary, or ministry leader, you might feel your calling is over. How can you minister to marriages when yours "failed"? How can you preach when you're divorced? How can you lead when you feel so broken? Listen carefully: abuse doesn't disqualify you from ministry. If anything, it qualifies you more.</p>
+                    
+                    <p>You now understand suffering in a way that makes you incredibly equipped to minister to the hurting. You know what it's like to have your faith tested to the breaking point. You understand complicated grief, spiritual confusion, and the messiness of real life. This is not disqualification - it's preparation.</p>
+                    
+                    <p>Moses was a murderer. David was an adulterer. Peter was a denier. Paul was a persecutor. God has always used broken people because broken people understand grace. Your story doesn't end your ministry; it enhances it. You can now speak hope to the hopeless because you've been there.</p>
+                    
+                    <p>Yes, some churches might not understand. Some people might judge. But God's call on your life hasn't changed. He knew this would be part of your story, and He called you anyway. Your ministry might look different now, but different doesn't mean disqualified.</p>
+                </div>
+                <div class="prayer">
+                    Father, I feel so disqualified from serving You. Restore my sense of calling. Show me how my pain can become purpose. Use my story to help others find freedom. Give me courage to step back into ministry when the time is right. Help me see that You still have plans for me. Amen.
+                </div>
+                <button class="btn btn-success btn-full" onclick="markDevotionalComplete(7)">Mark as Complete</button>
+            </div>
+            
+            <!-- Navigation for devotionals -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="previousDevotional()" id="prevDevBtn" style="display: none;">← Previous</button>
+                <button class="btn btn-secondary" onclick="nextDevotional()" id="nextDevBtn">Next →</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Biblical Truth on Abuse Screen -->
+    <div id="biblicalTruth" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Biblical Truth About Abuse</h1>
+                    <div class="header-subtitle">What God Really Says</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="truth-card">
+                <h3>God Never Intended You to Be Abused</h3>
+                <p>
+                    The biblical model for marriage is found in Ephesians 5:25 - "Husbands, love your wives, just as Christ loved the church and gave himself up for her." Christ's love was sacrificial, not demanding sacrifice. It protected, not harmed. It lifted up, not tore down. Abuse is the antithesis of biblical love.
+                </p>
+                <p style="margin-top: 15px;">
+                    When God said "submit to one another" (Ephesians 5:21), He was calling for mutual respect and love, not domination and fear. Submission was never meant to enable abuse. A spouse who demands submission while acting abusively is twisting Scripture for control.
+                </p>
+            </div>
+            
+            <div class="truth-card">
+                <h3>God Is a Defender of the Oppressed</h3>
+                <p>
+                    Throughout Scripture, God consistently stands with the oppressed against their oppressors:
+                </p>
+                <ul style="margin: 15px 0; line-height: 1.8;">
+                    <li>"The Lord is a refuge for the oppressed, a stronghold in times of trouble" (Psalm 9:9)</li>
+                    <li>"He defends the cause of the fatherless and the widow" (Deuteronomy 10:18)</li>
+                    <li>"The Lord works righteousness and justice for all the oppressed" (Psalm 103:6)</li>
+                    <li>"Learn to do right; seek justice. Defend the oppressed" (Isaiah 1:17)</li>
+                </ul>
+                <p>
+                    You were oppressed in your own home. God saw it, hated it, and wanted you free. He is not neutral about abuse - He actively opposes it.
+                </p>
+            </div>
+            
+            <div class="truth-card">
+                <h3>Biblical Grounds for Leaving Abuse</h3>
+                <p>
+                    <strong>1. Abuse as Abandonment:</strong> In 1 Corinthians 7:15, Paul says if an unbelieving spouse leaves, let them go. An abuser has spiritually and emotionally abandoned the marriage, even if physically present.
+                </p>
+                <p style="margin-top: 15px;">
+                    <strong>2. Abuse as Covenant Breaking:</strong> Marriage is a covenant to love and cherish. Abuse breaks this covenant fundamentally. The certificate of divorce simply acknowledges what abuse already destroyed.
+                </p>
+                <p style="margin-top: 15px;">
+                    <strong>3. Preservation of Life:</strong> Your body is a temple of the Holy Spirit (1 Corinthians 6:19). You have a responsibility to protect the temple God gave you. Staying in danger is not more spiritual than seeking safety.
+                </p>
+            </div>
+            
+            <div class="truth-card">
+                <h3>Jesus and Divorce</h3>
+                <p>
+                    When Jesus spoke about divorce in Matthew 19, He was addressing men who were divorcing wives for trivial reasons like burning dinner, leaving women destitute and shamed. He was protecting women, not trapping them in abuse.
+                </p>
+                <p style="margin-top: 15px;">
+                    Jesus consistently showed compassion to those society condemned. He protected the woman caught in adultery. He honored the woman at the well despite her multiple divorces. He would not condemn you for escaping abuse. He would celebrate your freedom.
+                </p>
+            </div>
+            
+            <div class="truth-card">
+                <h3>Forgiveness Doesn't Mean Reconciliation</h3>
+                <p>
+                    You may feel pressure to forgive and reconcile. While forgiveness is commanded for your own freedom, reconciliation requires two repentant people and rebuilt trust. You can forgive from a distance. You can forgive and still maintain boundaries. You can forgive and still say "never again."
+                </p>
+                <p style="margin-top: 15px;">
+                    Even God doesn't reconcile with those who remain unrepentant. He loves them, but relationship requires repentance and change. You're not more required to reconcile than God is.
+                </p>
+            </div>
+            
+            <div class="truth-card">
+                <h3>Your Divorce Is Not the Unforgivable Sin</h3>
+                <p>
+                    Some act as if divorce is the unpardonable sin. It's not. The only unforgivable sin is blasphemy against the Holy Spirit (Matthew 12:31). Even if your divorce was sin (which escaping abuse is not), it would be covered by the blood of Christ like every other sin.
+                </p>
+                <p style="margin-top: 15px;">
+                    But let's be clear: divorcing an abuser is not sin. It's wisdom. It's self-preservation. It's protecting the image of God in you from being destroyed. It's choosing life, and God always chooses life.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Breaking Shame & Guilt Screen -->
+    <div id="shameBreaker" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Breaking Shame & Guilt</h1>
+                    <div class="header-subtitle">Truth Over Lies</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h3>Common Lies vs. God's Truth</h3>
+                <div style="margin-top: 20px;">
+                    <div class="milestone">
+                        <h4>Lie: "I'm a failure because my marriage ended"</h4>
+                        <p><strong>Truth:</strong> You're a survivor who chose life over death, safety over danger. Success isn't staying married at all costs; it's following God's path to freedom. Your marriage didn't fail - it was sabotaged by abuse.</p>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>Lie: "I should have tried harder"</h4>
+                        <p><strong>Truth:</strong> You likely tried everything - prayer, counseling, submission, fighting back, silence, speaking up. The problem wasn't your effort. You can't fix what you didn't break. One person cannot save a marriage that another is destroying.</p>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>Lie: "God is disappointed in me"</h4>
+                        <p><strong>Truth:</strong> God is proud of your courage. It takes incredible bravery to leave. He sees you as His beloved child who escaped danger, not as a disappointment who broke covenant. His heart celebrates your freedom.</p>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>Lie: "No one will want me now"</h4>
+                        <p><strong>Truth:</strong> Your worth isn't determined by your relationship status or history. You are valuable because you bear God's image. The right people will see your strength, not baggage. Your story is a testimony, not a liability.</p>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>Lie: "I wasted those years"</h4>
+                        <p><strong>Truth:</strong> Nothing is wasted in God's economy. Those years taught you strength you didn't know you had. They developed compassion for other sufferers. They're becoming your ministry. Joseph's years in prison weren't wasted - they prepared him for palace.</p>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>Lie: "The church will reject me"</h4>
+                        <p><strong>Truth:</strong> Some might not understand, but God's true church embraces the broken. Jesus's harshest words were for religious hypocrites, not for wounded sheep. Find a church that reflects Christ's heart for the hurting.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Breaking Shame Exercises</h3>
+                
+                <div class="journal-prompt">
+                    <h4>1. Write Your "Nevertheless" Statement</h4>
+                    <p>Example: "I am divorced, NEVERTHELESS I am beloved by God."</p>
+                    <textarea class="journal-textarea" id="nevertheless" placeholder="Write your nevertheless statement..."></textarea>
+                </div>
+                
+                <div class="journal-prompt">
+                    <h4>2. List What You Gained, Not Just Lost</h4>
+                    <p>Freedom, peace, safety, authentic faith, self-discovery...</p>
+                    <textarea class="journal-textarea" id="gained" placeholder="What have you gained through this journey?"></textarea>
+                </div>
+                
+                <div class="journal-prompt">
+                    <h4>3. Reframe Your Story</h4>
+                    <p>Instead of "My marriage failed," try "I survived abuse and chose freedom."</p>
+                    <textarea class="journal-textarea" id="reframe" placeholder="Rewrite your story with you as survivor, not victim..."></textarea>
+                </div>
+                
+                <button class="btn btn-success btn-full" onclick="saveShameBreaker()">Save Reflections</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Practical Guides Screen -->
+    <div id="practicalGuides" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Rebuilding Your Life</h1>
+                    <div class="header-subtitle">Practical Steps Forward</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h3>📋 Legal & Financial Recovery</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li>Document everything - keep records of abuse, finances, communications</li>
+                    <li>Open your own bank account at a different bank</li>
+                    <li>Get copies of all important documents</li>
+                    <li>Check your credit report and freeze if necessary</li>
+                    <li>Change all passwords and security questions</li>
+                    <li>Understand your divorce decree thoroughly</li>
+                    <li>Apply for any benefits you're eligible for</li>
+                    <li>Create a budget for your new life</li>
+                    <li>Consider vocational training if needed</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>👨‍👩‍👧‍👦 Parenting After Abuse</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li><strong>Be honest age-appropriately:</strong> "Mommy and Daddy couldn't be safe together"</li>
+                    <li><strong>Don't badmouth the other parent:</strong> Let them form their own opinions</li>
+                    <li><strong>Maintain routines:</strong> Stability helps children feel secure</li>
+                    <li><strong>Watch for trauma signs:</strong> Regression, aggression, withdrawal</li>
+                    <li><strong>Get them counseling:</strong> They need neutral space to process</li>
+                    <li><strong>Model healthy emotions:</strong> Show them it's okay to feel sad, angry, confused</li>
+                    <li><strong>Create new traditions:</strong> Build positive memories in your new life</li>
+                    <li><strong>Document concerning behaviors:</strong> If abuse continues toward children</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>🏠 Creating a Safe Home</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li>Change locks immediately if staying in same home</li>
+                    <li>Install security cameras/doorbell camera</li>
+                    <li>Vary your routines to avoid predictability</li>
+                    <li>Create peaceful spaces that feel like you</li>
+                    <li>Remove triggers and reminders when ready</li>
+                    <li>Build new positive associations with your space</li>
+                    <li>Consider getting a pet for comfort and security</li>
+                    <li>Make one room your absolute sanctuary</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>💼 Returning to Work/Ministry</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li><strong>Update your resume:</strong> Include volunteer work during marriage</li>
+                    <li><strong>Address gaps honestly:</strong> "Focusing on family" is sufficient</li>
+                    <li><strong>Start small:</strong> Part-time or volunteer work builds confidence</li>
+                    <li><strong>Network carefully:</strong> Connect with safe, supportive people</li>
+                    <li><strong>Consider your calling:</strong> Your ministry might look different now</li>
+                    <li><strong>Set boundaries:</strong> You don't owe everyone your story</li>
+                    <li><strong>Find affirming churches:</strong> Some understand abuse and divorce</li>
+                    <li><strong>Use your experience:</strong> Consider ministry to abuse survivors</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>🧠 Mental Health Priorities</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li>Find a trauma-informed therapist</li>
+                    <li>Consider EMDR for PTSD symptoms</li>
+                    <li>Join a support group for abuse survivors</li>
+                    <li>Practice daily grounding techniques</li>
+                    <li>Be patient with trauma responses</li>
+                    <li>Celebrate small victories</li>
+                    <li>Create safety plans for triggers</li>
+                    <li>Build your support network slowly</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>⛪ Rebuilding Faith After Spiritual Abuse</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li>It's okay to be angry at God - He can handle it</li>
+                    <li>Separate God from those who misused His name</li>
+                    <li>Find Christians who understand abuse</li>
+                    <li>Read Psalms - David was honest about pain</li>
+                    <li>Consider taking a break from church if needed</li>
+                    <li>Listen to worship music that comforts, not triggers</li>
+                    <li>Reclaim scriptures that were weaponized</li>
+                    <li>Remember: God was the one helping you survive</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Trauma Healing Screen -->
+    <div id="traumaHealing" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Trauma & Healing</h1>
+                    <div class="header-subtitle">Processing Pain with God</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h3>Understanding Your Trauma Response</h3>
+                <p>Your body and mind adapted to survive abuse. These responses are normal reactions to abnormal situations:</p>
+                
+                <div class="milestone" style="margin-top: 20px;">
+                    <h4>Hypervigilance</h4>
+                    <p>Constantly scanning for danger, unable to relax. Your body is still protecting you from threats that are no longer present. This will calm as safety becomes consistent.</p>
+                </div>
+                
+                <div class="milestone">
+                    <h4>Emotional Numbing</h4>
+                    <p>Feeling disconnected or emotionally flat. You had to shut down feelings to survive. They'll return gradually as you feel safer to feel.</p>
+                </div>
+                
+                <div class="milestone">
+                    <h4>Intrusive Memories</h4>
+                    <p>Flashbacks, nightmares, sudden memories. Your mind is trying to process what happened. These lessen with time and therapy.</p>
+                </div>
+                
+                <div class="milestone">
+                    <h4>Trust Issues</h4>
+                    <p>Difficulty trusting yourself or others. Your trust was betrayed at the deepest level. Rebuilding happens slowly with safe people.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Healing Exercises</h3>
+                
+                <div class="journal-prompt">
+                    <h4>🫁 Breathing Prayer</h4>
+                    <p>Breathe in: "Lord, fill me with Your peace"<br>
+                    Hold: "I am safe in Your presence"<br>
+                    Breathe out: "I release fear and trauma"</p>
+                </div>
+                
+                <div class="journal-prompt">
+                    <h4>🤲 Body Scan with God</h4>
+                    <p>Starting at your head, notice tension. Invite God's healing touch to each tense place. Move slowly through your body, releasing trauma stored in your muscles.</p>
+                </div>
+                
+                <div class="journal-prompt">
+                    <h4>✍️ Letter to Your Younger Self</h4>
+                    <textarea class="journal-textarea" placeholder="Write to yourself at the beginning of the relationship. What would you say with compassion and wisdom?"></textarea>
+                </div>
+                
+                <div class="journal-prompt">
+                    <h4>🎨 Create a Safety Image</h4>
+                    <p>Imagine a completely safe place with Jesus. What does it look like? What do you hear, smell, feel? Return here when triggered.</p>
+                    <textarea class="journal-textarea" placeholder="Describe your safe place with Jesus..."></textarea>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Stages of Healing</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1. Safety & Stabilization</h4>
+                            <p>Establishing physical and emotional safety. Learning to feel secure in your body and environment again.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>2. Remembrance & Mourning</h4>
+                            <p>Processing what happened. Grieving losses. Telling your story in safe spaces.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>3. Reconnection</h4>
+                            <p>Building new life. Forming healthy relationships. Discovering who you are beyond trauma.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ministry Restoration Screen -->
+    <div id="ministryRestoration" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Returning to Ministry</h1>
+                    <div class="header-subtitle">You Are Not Disqualified</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h3>Your Calling Remains</h3>
+                <p>
+                    Dear ministry leader, your divorce doesn't erase your anointing. Your abuse doesn't disqualify your calling. 
+                    God knew this would be part of your story when He called you. He's not surprised, disappointed, or reconsidering. 
+                    Your ministry might look different now, but different doesn't mean diminished.
+                </p>
+            </div>
+            
+            <div class="truth-card">
+                <h3>Biblical Leaders Who Were "Disqualified"</h3>
+                <p>
+                    • <strong>Moses:</strong> Murderer and fugitive who became Israel's greatest leader<br>
+                    • <strong>David:</strong> Adulterer and murderer who remained "a man after God's heart"<br>
+                    • <strong>Rahab:</strong> Prostitute who became part of Jesus's lineage<br>
+                    • <strong>The Woman at the Well:</strong> Five divorces, became an evangelist<br>
+                    • <strong>Peter:</strong> Denied Christ three times, became the rock of the church<br>
+                    • <strong>Paul:</strong> Persecuted Christians, became the greatest missionary
+                </p>
+                <p style="margin-top: 15px;">
+                    Your story of survival and healing qualifies you to minister to the broken in ways that those with "perfect" lives never could.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>New Ministry Opportunities</h3>
+                <div class="milestone">
+                    <h4>Abuse Survivor Ministry</h4>
+                    <p>Lead support groups, write, speak, counsel others walking your path. Your experience is expertise.</p>
+                </div>
+                
+                <div class="milestone">
+                    <h4>Advocacy & Justice</h4>
+                    <p>Educate churches about abuse. Advocate for better responses. Create safe spaces for survivors.</p>
+                </div>
+                
+                <div class="milestone">
+                    <h4>Trauma-Informed Ministry</h4>
+                    <p>Bring understanding of trauma to traditional ministry. Help churches become safer for the wounded.</p>
+                </div>
+                
+                <div class="milestone">
+                    <h4>Writing & Speaking</h4>
+                    <p>Share your testimony. Write devotionals for survivors. Speak hope to the hopeless.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Practical Steps Back</h3>
+                <ol style="line-height: 2; margin-left: 20px;">
+                    <li><strong>Heal first:</strong> Don't rush back. Ministry from woundedness helps no one.</li>
+                    <li><strong>Find safe community:</strong> Connect with leaders who understand abuse and trauma.</li>
+                    <li><strong>Start small:</strong> Volunteer before leading. Test your readiness.</li>
+                    <li><strong>Set boundaries:</strong> You don't owe everyone your story.</li>
+                    <li><strong>Choose affirming spaces:</strong> Not every church will understand. Find ones that do.</li>
+                    <li><strong>Consider bivocational:</strong> Remove financial pressure while rebuilding.</li>
+                    <li><strong>Get supervised:</strong> Have mentors who can guide your re-entry.</li>
+                    <li><strong>Document your journey:</strong> Your healing process is sermon material.</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h3>To Pastors & Missionaries</h3>
+                <p style="background: var(--soft-gray); padding: 20px; border-radius: 15px;">
+                    You carried the weight of appearing perfect while dying inside. You preached about abundant life while living in fear. 
+                    You prayed for others' marriages while yours was destroying you. The cognitive dissonance nearly broke you. 
+                    But you survived. And now you can minister from authenticity instead of performance. Your greatest ministry 
+                    might come from your deepest pain. God wastes nothing - not even abuse.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Safety Planning Screen -->
+    <div id="safetyPlan" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Safety Planning</h1>
+                    <div class="header-subtitle">Protecting Yourself & Children</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="safety-banner">
+                <h3>⚠️ If You're Still In Danger</h3>
+                <p>Call your local domestic violence hotline immediately. In the US, call 1-800-799-7233. 
+                Delete your browser history after viewing this.</p>
+            </div>
+            
+            <div class="safety-item">
+                <h4>Physical Safety Plan</h4>
+                <ul>
+                    <li>Identify safe places you can go quickly (friend, family, shelter)</li>
+                    <li>Keep important documents in a safe place or with someone trusted</li>
+                    <li>Have an emergency bag packed and hidden</li>
+                    <li>Memorize important phone numbers</li>
+                    <li>Create a code word with friends/family that means "I need help"</li>
+                    <li>Change locks, install cameras, vary routines</li>
+                    <li>Inform work/school about safety concerns</li>
+                    <li>Document all contact attempts, threats, violations</li>
+                </ul>
+            </div>
+            
+            <div class="safety-item">
+                <h4>Digital Safety</h4>
+                <ul>
+                    <li>Change ALL passwords (email, banking, social media)</li>
+                    <li>Turn off location sharing on all devices</li>
+                    <li>Check for tracking apps or devices on phone/car</li>
+                    <li>Use a computer/phone they don't have access to</li>
+                    <li>Create new email account for sensitive communication</li>
+                    <li>Block on all social media platforms</li>
+                    <li>Make profiles private</li>
+                    <li>Be cautious about what you post online</li>
+                </ul>
+            </div>
+            
+            <div class="safety-item">
+                <h4>Legal Protection</h4>
+                <ul>
+                    <li>File for restraining order/protection order if threatened</li>
+                    <li>Document everything - dates, times, witnesses, photos</li>
+                    <li>Keep copies of all legal documents in multiple places</li>
+                    <li>Inform lawyer about safety concerns</li>
+                    <li>Request supervised visitation if children are involved</li>
+                    <li>Understand your custody agreement thoroughly</li>
+                    <li>Report violations immediately</li>
+                </ul>
+            </div>
+            
+            <div class="safety-item">
+                <h4>Emotional Safety</h4>
+                <ul>
+                    <li>Identify triggers and have plan for managing them</li>
+                    <li>Build support network of safe people</li>
+                    <li>Practice grounding techniques for panic attacks</li>
+                    <li>Set firm boundaries about contact</li>
+                    <li>Don't engage in arguments via text/email</li>
+                    <li>Use "grey rock" technique if contact required</li>
+                    <li>Remember: Their emotions are not your responsibility</li>
+                </ul>
+            </div>
+            
+            <div class="safety-item">
+                <h4>Children's Safety</h4>
+                <ul>
+                    <li>Teach children how to call 911</li>
+                    <li>Create safety plan they understand</li>
+                    <li>Identify safe adults they can go to</li>
+                    <li>Never use children as messengers</li>
+                    <li>Document concerning behaviors during visitation</li>
+                    <li>Get children counseling</li>
+                    <li>Maintain consistent routines</li>
+                    <li>Reassure them the divorce is not their fault</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Healing Journal Screen -->
+    <div id="healingJournal" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Healing Journal</h1>
+                    <div class="header-subtitle">Process Your Journey</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="journal-prompt">
+                <h4>How am I feeling today?</h4>
+                <textarea class="journal-textarea" id="feeling" placeholder="Be honest about your emotions..."></textarea>
+            </div>
+            
+            <div class="journal-prompt">
+                <h4>What triggered me today?</h4>
+                <textarea class="journal-textarea" id="triggers" placeholder="What memories, situations, or interactions were difficult?"></textarea>
+            </div>
+            
+            <div class="journal-prompt">
+                <h4>Where did I see God today?</h4>
+                <textarea class="journal-textarea" id="godSighting" placeholder="Small mercies, unexpected kindness, moments of peace..."></textarea>
+            </div>
+            
+            <div class="journal-prompt">
+                <h4>What truth do I need to remember?</h4>
+                <textarea class="journal-textarea" id="truth" placeholder="What would God say to me right now?"></textarea>
+            </div>
+            
+            <div class="journal-prompt">
+                <h4>What am I grateful for?</h4>
+                <textarea class="journal-textarea" id="gratitude" placeholder="List three things, no matter how small..."></textarea>
+            </div>
+            
+            <div class="journal-prompt">
+                <h4>Letter to God</h4>
+                <textarea class="journal-textarea" id="letterToGod" style="min-height: 200px;" placeholder="Tell God everything - your anger, fear, hope, questions..."></textarea>
+            </div>
+            
+            <button class="btn btn-success btn-full" onclick="saveJournal()">Save Journal Entries</button>
+            
+            <div id="journalMessage" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+    
+    <!-- Prayer Library Screen -->
+    <div id="prayerLibrary" class="screen">
+        <div class="header">
+            <div class="header-content">
+                <button class="back-btn" onclick="showScreen('homeScreen')">←</button>
+                <div class="header-title">
+                    <h1>Prayers for Healing</h1>
+                    <div class="header-subtitle">When Words Are Hard to Find</div>
+                </div>
+                <button class="audio-toggle" onclick="toggleAudio()">♪</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h3>When I Can't Feel You</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    God, I know You're there even when I can't feel You. My trauma has made me numb, but You understand. 
+                    You're not offended by my emptiness. You're not disappointed by my doubt. 
+                    Hold me even when I can't feel Your arms. Speak even when I can't hear Your voice. 
+                    Love me through this valley of shadows until I can feel sunshine again. Amen.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>For My Children</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    Lord, protect my children's hearts. Heal what they've seen and heard. 
+                    Don't let this destroy their ability to trust and love. 
+                    Give me wisdom to answer their questions and comfort their fears. 
+                    Help them know that Your love is safe, that not all love hurts. 
+                    Break any generational patterns of abuse. Let healing start with us. Amen.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>When Anger Overwhelms</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    Jesus, I'm so angry I could scream. Angry at my ex, angry at You, angry at myself. 
+                    This rage feels too big for my body. But You flipped tables in righteous anger. 
+                    You understand the fury against injustice. Help me channel this anger into healing, not harm. 
+                    Let it fuel my journey to freedom, not chain me to bitterness. 
+                    Teach me that anger is a stage of grief, not a final destination. Amen.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>For Nightmares and Flashbacks</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    Prince of Peace, the memories won't stop coming. Sleep brings nightmares. 
+                    Daily life brings flashbacks. My body remembers what my mind tries to forget. 
+                    Be Lord over my memories. Heal my hippocampus and amygdala where trauma lives. 
+                    Replace terrifying memories with Your truth. When I wake afraid, remind me I'm safe now. 
+                    You are bigger than my trauma. Amen.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>For Financial Provision</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    Provider God, I'm scared about money. Starting over feels impossible. 
+                    The financial abuse left me with nothing. But You own cattle on a thousand hills. 
+                    You fed Elijah through ravens. You multiplied loaves and fishes. 
+                    I trust You to provide for me and my children. Open doors I can't see. 
+                    Create opportunities from nothing. Show me You're faithful in practical ways. Amen.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>For Church Hurt</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    Jesus, Your people have wounded me. They sided with my abuser. 
+                    They quoted submission while ignoring oppression. They chose reputation over righteousness. 
+                    But I know they're not You. Help me separate broken people from a perfect God. 
+                    Lead me to a church that understands abuse, that welcomes the divorced, that reflects Your heart. 
+                    Heal my spiritual wounds along with my emotional ones. Amen.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>For Future Love</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    Lord, I can't imagine trusting someone again. The thought of another relationship terrifies me. 
+                    But I know You designed me for love, real love - patient, kind, protective love. 
+                    If it's Your will, bring someone safe into my life when I'm ready. 
+                    Someone who sees my scars as beauty marks, my story as strength. 
+                    Until then, let Your love be enough. Remind me I'm whole on my own. Amen.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>Declaration of Truth</h3>
+                <p style="font-style: italic; line-height: 1.8;">
+                    I am not what happened to me. I am who God says I am.<br>
+                    I am beloved, chosen, and free.<br>
+                    My divorce does not define me. Christ defines me.<br>
+                    I am not damaged goods. I am refined gold.<br>
+                    I am not disqualified. I am called.<br>
+                    I am not alone. God is with me.<br>
+                    I will not just survive. I will thrive.<br>
+                    This is not the end. This is my beginning.<br>
+                    Amen and Amen.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Info Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>About This App</h2>
+                <button class="modal-close" onclick="closeModal('infoModal')">×</button>
+            </div>
+            
+            <h3>What This App Provides</h3>
+            <p>
+                Comprehensive support for Christians healing from abusive marriages. This includes biblical teaching about abuse and divorce, 
+                daily devotionals for survivors, practical rebuilding guides, trauma healing tools, and spiritual restoration - all from a 
+                grace-filled, non-judgmental perspective.
+            </p>
+            
+            <h3>Features</h3>
+            <ul style="line-height: 1.8; margin-left: 20px;">
+                <li>7 daily devotionals specifically for abuse survivors</li>
+                <li>Biblical truth about abuse, divorce, and God's protective heart</li>
+                <li>Shame and guilt breaking exercises</li>
+                <li>Practical guides for rebuilding life</li>
+                <li>Trauma healing resources</li>
+                <li>Ministry restoration for pastors/missionaries</li>
+                <li>Safety planning tools</li>
+                <li>Private healing journal</li>
+                <li>Prayer library for difficult emotions</li>
+            </ul>
+            
+            <h3>Privacy</h3>
+            <p>
+                Everything is stored locally on your device. Nothing is uploaded to servers. Your journey remains completely private.
+            </p>
+            
+            <h3>Install on Your Phone</h3>
+            <p>
+                <strong>iPhone:</strong> Tap Share → Add to Home Screen<br>
+                <strong>Android:</strong> Tap Menu → Add to Home Screen
+            </p>
+        </div>
+    </div>
+    
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>About Depths to Heights</h2>
+                <button class="modal-close" onclick="closeModal('aboutModal')">×</button>
+            </div>
+            
+            <h3>Our Mission</h3>
+            <p>
+                Depths to Heights provides grace-filled, biblically-sound resources for Christians in life's deepest valleys. 
+                We believe no pit is too deep for God's love to reach and no situation disqualifies you from His calling.
+            </p>
+            
+            <h3>Made by Justin</h3>
+            <p>
+                Created with deep compassion for abuse survivors, understanding that the church often fails those escaping domestic violence. 
+                This app exists to be a safe space where faith and healing meet.
+            </p>
+            
+            <p style="margin-top: 20px;">
+                <strong>Website:</strong> <a href="https://depthstoheights.org" target="_blank" style="color: var(--safe-blue);">depthstoheights.org</a><br>
+                <strong>Email:</strong> <a href="mailto:depthstoheights@gmail.com" style="color: var(--safe-blue);">depthstoheights@gmail.com</a>
+            </p>
+            
+            <h3>Support This Ministry</h3>
+            <p>Your donations help us create more resources for those healing from church hurt, abuse, and spiritual trauma.</p>
+            
+            <button class="btn btn-warning btn-full" onclick="window.open('https://www.paypal.com/donate/?hosted_button_id=8GRE7B8C3TP2U', '_blank')">
+                Donate via PayPal
+            </button>
+            
+            <h3>You Are Not Alone</h3>
+            <p style="text-align: center; margin-top: 20px; font-style: italic; color: var(--healing-lavender);">
+                "He heals the brokenhearted and binds up their wounds." - Psalm 147:3
+            </p>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="navigateTo('homeScreen')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('dailyHealing')">
+            <span class="nav-icon">🕊️</span>
+            <span class="nav-label">Daily</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('healingJournal')">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Journal</span>
+        </button>
+        <button class="nav-item" onclick="openModal('infoModal')">
+            <span class="nav-icon">ℹ️</span>
+            <span class="nav-label">Info</span>
+        </button>
+        <button class="nav-item" onclick="openModal('aboutModal')">
+            <span class="nav-icon">✨</span>
+            <span class="nav-label">About</span>
+        </button>
+    </div>
+    
+    <script>
+        // App State
+        let appState = {
+            currentDevotional: 1,
+            devotionalsCompleted: [],
+            journalEntries: {},
+            healingStartDate: null,
+            audioPlaying: false,
+            stats: {
+                daysOfHealing: 0,
+                devotionalsRead: 0,
+                truthsEmbraced: 0,
+                prayersOffered: 0
+            }
+        };
+        
+        // Initialize
+        function init() {
+            loadState();
+            updateStats();
+            updateHealingDay();
+            setupDevotionalDate();
+        }
+        
+        // Load saved state
+        function loadState() {
+            const saved = localStorage.getItem('belovedAndFree');
+            if (saved) {
+                appState = JSON.parse(saved);
+            } else {
+                appState.healingStartDate = new Date().toISOString();
+                saveState();
+            }
+        }
+        
+        // Save state
+        function saveState() {
+            localStorage.setItem('belovedAndFree', JSON.stringify(appState));
+        }
+        
+        // Update healing day
+        function updateHealingDay() {
+            if (appState.healingStartDate) {
+                const start = new Date(appState.healingStartDate);
+                const now = new Date();
+                const days = Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1;
+                document.getElementById('healingDay').textContent = days;
+                appState.stats.daysOfHealing = days;
+                document.getElementById('daysOfHealing').textContent = days;
+            }
+        }
+        
+        // Update statistics
+        function updateStats() {
+            document.getElementById('devotionalsRead').textContent = appState.stats.devotionalsRead;
+            document.getElementById('truthsEmbraced').textContent = appState.stats.truthsEmbraced;
+            document.getElementById('prayersOffered').textContent = appState.stats.prayersOffered;
+        }
+        
+        // Setup devotional date
+        function setupDevotionalDate() {
+            const date = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('devotionalDate').textContent = date.toLocaleDateString('en-US', options);
+        }
+        
+        // Screen navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        
+        // Navigation with active state
+        function navigateTo(screenId) {
+            showScreen(screenId);
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Set active based on screen
+            const navMap = {
+                'homeScreen': 0,
+                'dailyHealing': 1,
+                'healingJournal': 2
+            };
+            
+            if (navMap[screenId] !== undefined) {
+                document.querySelectorAll('.nav-item')[navMap[screenId]].classList.add('active');
+            }
+        }
+        
+        // Audio toggle
+        function toggleAudio() {
+            const audioButtons = document.querySelectorAll('.audio-toggle');
+            
+            if (appState.audioPlaying) {
+                audioButtons.forEach(btn => {
+                    btn.textContent = '♪';
+                    btn.classList.remove('playing');
+                });
+                // In production, pause actual audio
+                appState.audioPlaying = false;
+            } else {
+                audioButtons.forEach(btn => {
+                    btn.textContent = '♫';
+                    btn.classList.add('playing');
+                });
+                // In production, play actual audio
+                appState.audioPlaying = true;
+                showMessage('Background music enabled (audio would play in production)');
+            }
+            saveState();
+        }
+        
+        // Devotional navigation
+        function showDevotional(num) {
+            for (let i = 1; i <= 7; i++) {
+                document.getElementById('devotional' + i).style.display = 'none';
+            }
+            document.getElementById('devotional' + num).style.display = 'block';
+            appState.currentDevotional = num;
+            
+            // Update navigation buttons
+            document.getElementById('prevDevBtn').style.display = num > 1 ? 'inline-block' : 'none';
+            document.getElementById('nextDevBtn').style.display = num < 7 ? 'inline-block' : 'none';
+            
+            saveState();
+        }
+        
+        function previousDevotional() {
+            if (appState.currentDevotional > 1) {
+                showDevotional(appState.currentDevotional - 1);
+            }
+        }
+        
+        function nextDevotional() {
+            if (appState.currentDevotional < 7) {
+                showDevotional(appState.currentDevotional + 1);
+            }
+        }
+        
+        function markDevotionalComplete(num) {
+            if (!appState.devotionalsCompleted.includes(num)) {
+                appState.devotionalsCompleted.push(num);
+                appState.stats.devotionalsRead++;
+                updateStats();
+                saveState();
+                showMessage('Devotional completed. God is healing you day by day.');
+            }
+        }
+        
+        // Save journal entries
+        function saveJournal() {
+            const fields = ['feeling', 'triggers', 'godSighting', 'truth', 'gratitude', 'letterToGod'];
+            fields.forEach(field => {
+                const element = document.getElementById(field);
+                if (element && element.value) {
+                    if (!appState.journalEntries[field]) {
+                        appState.journalEntries[field] = [];
+                    }
+                    appState.journalEntries[field].push({
+                        date: new Date().toISOString(),
+                        content: element.value
+                    });
+                }
+            });
+            
+            appState.stats.prayersOffered++;
+            updateStats();
+            saveState();
+            showMessage('Journal entries saved. Your story matters.');
+            
+            // Clear fields
+            fields.forEach(field => {
+                document.getElementById(field).value = '';
+            });
+        }
+        
+        // Save shame breaker reflections
+        function saveShameBreaker() {
+            const fields = ['nevertheless', 'gained', 'reframe'];
+            fields.forEach(field => {
+                const element = document.getElementById(field);
+                if (element && element.value) {
+                    if (!appState.journalEntries[field]) {
+                        appState.journalEntries[field] = [];
+                    }
+                    appState.journalEntries[field].push({
+                        date: new Date().toISOString(),
+                        content: element.value
+                    });
+                }
+            });
+            
+            appState.stats.truthsEmbraced++;
+            updateStats();
+            saveState();
+            showMessage('Truth embraced. Shame has no power over you.');
+        }
+        
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // Show message
+        function showMessage(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `message-toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
